@@ -1,0 +1,1103 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Omindu Etipola | Engineering Portfolio</title>
+  <style>
+    :root{
+      --navy:#2f3f4a;
+      --navy-dark:#24313a;
+      --slate:#5e6c74;
+      --light:#f4f5f6;
+      --panel:#ffffff;
+      --line:#d7dadd;
+      --blue:#d9e7f0;
+      --blue-dark:#7f9db1;
+      --accent:#8fa8b9;
+      --text:#1d2226;
+    }
+
+    *{box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:#d7e7f1;
+      position:relative;
+    }
+
+    body::before,
+    body::after{
+      content:"";
+      position:fixed;
+      top:0;
+      bottom:0;
+      width:max(120px, calc((100vw - 1240px) / 2));
+      z-index:0;
+      pointer-events:none;
+      background-size:cover;
+      background-position:center;
+      background-repeat:no-repeat;
+      opacity:0.24;
+      filter:grayscale(18%);
+    }
+
+    body::before{
+      left:0;
+      background-image:
+        linear-gradient(rgba(215,231,241,0.71), rgba(215,231,241,0.71)),
+        url("images/UBC.jpg");
+      background-position:left;
+    }
+
+    body::after{
+      right:0;
+      background-image:
+        linear-gradient(rgba(215,231,241,0.71), rgba(215,231,241,0.71)),
+        url("images/UBC.jpg");
+      background-position:right;
+    }
+
+    .page-shell{
+      max-width:1240px;
+      margin:0 auto;
+      background:#fff;
+      min-height:100vh;
+      box-shadow:0 0 0 1px rgba(0,0,0,0.06);
+      position:relative;
+      z-index:1;
+    }
+
+    .banner{
+      height:185px;
+      position:relative;
+      overflow:hidden;
+      background:
+        linear-gradient(rgba(255,255,255,0.20), rgba(255,255,255,0.20)),
+        url("images/skyline.jpg") center 70%/cover no-repeat;
+      border-bottom:1px solid var(--line);
+    }
+
+    .banner::before{ content:""; }
+
+    .site-title{
+      text-align:center;
+      font-size:48px;
+      font-weight:700;
+      letter-spacing:-1px;
+      margin:14px 0 10px;
+      color:#222;
+    }
+
+    .top-nav{
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+      text-align:center;
+      padding:0;
+      background:#fff;
+    }
+
+    .top-nav button{
+      background:none;
+      border:none;
+      padding:14px 18px;
+      font-size:13px;
+      font-weight:700;
+      color:#222;
+      cursor:pointer;
+      text-transform:uppercase;
+    }
+
+    .top-nav button:hover,
+    .top-nav button.active{
+      color:var(--blue-dark);
+    }
+
+    .page{display:none; padding:28px 48px 42px;}
+    .page.active{display:block;}
+
+    .content-wrap{
+      max-width:1040px;
+      margin:0 auto;
+    }
+
+    h2.section-title{
+      font-size:19px;
+      margin:0 0 18px;
+      border-bottom:1px solid var(--line);
+      padding-bottom:10px;
+    }
+
+    .intro-grid{
+      display:grid;
+      grid-template-columns:280px 720px;
+      gap:24px;
+      justify-content:center;
+      align-items:start;
+      margin-bottom:28px;
+    }
+
+    .portrait-box{
+      border:1px solid var(--line);
+      background:#f7f7f7;
+      padding:12px;
+      text-align:center;
+    }
+
+    .portrait-placeholder{
+      width:100%;
+      height:350px;
+      object-fit:cover;
+      object-position:center 18%;
+      border:1px solid #cfcfcf;
+      display:block;
+      background:#ececec;
+    }
+
+    .caption{ display:none; }
+
+    .bio-panel{
+      border:3px solid #222;
+      padding:22px 24px;
+      min-height:300px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      background:#fff;
+    }
+
+    .bio-panel p{
+      line-height:1.74;
+      margin:0 0 16px;
+      font-size:15px;
+    }
+
+    .quick-facts{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:14px;
+      margin:6px 0 24px;
+    }
+
+    .fact{
+      border:1px solid var(--line);
+      background:#f8f9fa;
+      padding:15px;
+    }
+
+    .fact strong{
+      display:block;
+      font-size:13px;
+      margin-bottom:6px;
+      text-transform:uppercase;
+      color:var(--navy-dark);
+    }
+
+    .fact span{
+      font-size:14px;
+      color:#555;
+      line-height:1.5;
+    }
+
+    .subtle-box{
+      border:1px solid var(--line);
+      background:#fafafa;
+      padding:16px 18px;
+      margin-bottom:18px;
+    }
+
+    .subtle-box h3{
+      margin:0 0 8px;
+      font-size:16px;
+      color:var(--navy-dark);
+    }
+
+    .subtle-box p,
+    .subtle-box li{
+      font-size:14px;
+      line-height:1.7;
+      color:#555;
+    }
+
+    .subtle-box ul{
+      margin:10px 0 0 18px;
+      padding:0;
+    }
+
+    .portfolio-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+    }
+
+    .project-card{
+      border:1px solid var(--line);
+      background:#fff;
+      padding:18px 20px 20px;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .project-image{
+      width:100%;
+      height:210px;
+      object-fit:contain;
+      object-position:center center;
+      border:1px solid #cfd5da;
+      display:block;
+      margin:0 auto 14px;
+      background:#eef2f5;
+      padding:10px;
+    }
+
+    #page-portfolio .project-card:nth-child(1) .project-image{
+      height:210px;
+      object-fit:cover;
+      object-position:center center;
+      padding:8px;
+      background:#dde5ea;
+    }
+
+    #page-portfolio .project-card:nth-child(2) .project-image{
+      height:300px;
+      object-fit:contain;
+      object-position:center center;
+      padding:10px;
+      background:#eef2f5;
+    }
+
+    #page-portfolio .project-card:nth-child(3) .project-image,
+    #page-portfolio .project-card:nth-child(4) .project-image,
+    #page-portfolio .project-card:nth-child(5) .project-image,
+    #page-portfolio .project-card:nth-child(6) .project-image{
+      height:220px;
+    }
+
+    .project-card h3{
+      margin:0 0 8px;
+      font-size:17px;
+      color:#1f2730;
+    }
+
+    .project-card p{
+      margin:0;
+      font-size:14px;
+      line-height:1.72;
+      color:#565f66;
+    }
+
+    .project-card .meta{
+      margin-top:10px;
+      font-size:12px;
+      font-weight:700;
+      color:var(--blue-dark);
+      text-transform:uppercase;
+      letter-spacing:.4px;
+    }
+
+    /* Capstone roadmap layout */
+    .capstone-hero{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:22px;
+      align-items:start;
+      margin-bottom:22px;
+    }
+
+    .capstone-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:22px;
+      margin-bottom:22px;
+    }
+
+    .capstone-panel{
+      border:1px solid var(--line);
+      background:#fff;
+      padding:18px;
+    }
+
+    .capstone-panel h3{
+      margin:0 0 10px;
+      font-size:16px;
+      color:#1f2730;
+    }
+
+    .capstone-panel p,
+    .capstone-panel li{
+      margin:0 0 12px;
+      font-size:14px;
+      line-height:1.72;
+      color:#555;
+    }
+
+    .capstone-panel ul{
+      margin:8px 0 0 18px;
+      padding:0;
+    }
+
+    .capstone-media{
+      border:1px solid var(--line);
+      background:#fafafa;
+      padding:14px;
+    }
+
+    .capstone-media img{
+      width:100%;
+      display:block;
+      border:1px solid #cfd5da;
+      background:#eef2f5;
+    }
+
+    .capstone-caption{
+      margin-top:8px;
+      font-size:12px;
+      line-height:1.4;
+      color:#6a747b;
+      font-style:italic;
+      text-align:center;
+    }
+
+    .capstone-tall img{
+      height:320px;
+      object-fit:cover;
+      object-position:center;
+    }
+
+    .capstone-medium img{
+      height:245px;
+      object-fit:cover;
+      object-position:center;
+    }
+
+    .capstone-redesign-image{
+      filter: brightness(0.68) contrast(1.10);
+    }
+
+    .capstone-cad-image{
+      object-fit:contain !important;
+      object-position:center;
+      background:#eef2f5;
+      padding:8px;
+    }
+
+    .capstone-gallery{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+      margin-bottom:18px;
+    }
+
+    .capstone-gallery .capstone-media{
+      margin:0;
+    }
+
+    .capstone-gallery img{
+      height:190px;
+      object-fit:cover;
+      object-position:center;
+    }
+
+    .capstone-placeholder{
+      height:190px;
+      border:1px dashed #bcc6ce;
+      background:#f5f7f9;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:#74818a;
+      font-size:13px;
+      font-weight:700;
+      padding:14px;
+    }
+
+    .video-wrap{
+      border:1px solid var(--line);
+      background:#fafafa;
+      padding:14px;
+      margin-top:4px;
+      margin-bottom:22px;
+    }
+
+    .video-wrap h3{
+      margin:0 0 12px;
+      font-size:16px;
+      color:#1f2730;
+    }
+
+    .video-wrap iframe{
+      width:100%;
+      aspect-ratio:16 / 9;
+      border:0;
+      display:block;
+      background:#000;
+    }
+
+    .two-col{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+    }
+
+    .list-panel{
+      border:1px solid var(--line);
+      background:#fafafa;
+      padding:16px 18px;
+    }
+
+    .list-panel h3{
+      margin:0 0 8px;
+      font-size:16px;
+      color:#1f2730;
+    }
+
+    .list-panel ul{
+      margin:8px 0 0 18px;
+      padding:0;
+    }
+
+    .list-panel li{
+      font-size:14px;
+      line-height:1.7;
+      color:#555;
+      margin-bottom:6px;
+    }
+
+    .reflection p{
+      font-size:15px;
+      line-height:1.84;
+      color:#505a61;
+      margin:0 0 16px;
+    }
+
+    .contact-row{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:20px;
+    }
+
+    .link-btn{
+      display:inline-block;
+      border:1px solid #bcc5cb;
+      padding:10px 15px;
+      text-decoration:none;
+      color:#26333b;
+      background:#f8f8f8;
+      font-size:13px;
+      font-weight:700;
+    }
+
+    footer{
+      border-top:1px solid var(--line);
+      padding:18px 48px 28px;
+      color:#6d777d;
+      font-size:12px;
+      text-align:center;
+    }
+
+    @media (max-width: 900px){
+      body::before,
+      body::after{
+        display:none;
+      }
+
+      .intro-grid{
+        display:grid;
+        grid-template-columns:280px 720px;
+        gap:24px;
+        justify-content:center;
+        align-items:start;
+        margin-bottom:28px;
+      }
+      .capstone-hero,
+      .capstone-grid,
+      .capstone-gallery,
+      .two-col,
+      .portfolio-grid,
+      .quick-facts{
+        grid-template-columns:1fr;
+      }
+
+      .page{
+        padding:24px 20px 34px;
+      }
+
+      .content-wrap{
+        max-width:none;
+      }
+
+      footer{
+        padding:18px 20px 28px;
+      }
+
+      .site-title{
+        font-size:40px;
+      }
+
+      .banner{
+        height:170px;
+      }
+
+      .portrait-placeholder{
+        height:320px;
+      }
+
+      #page-portfolio .project-card:nth-child(1) .project-image,
+      #page-portfolio .project-card:nth-child(2) .project-image{
+        height:240px;
+      }
+
+      .capstone-tall img,
+      .capstone-medium img,
+      .capstone-gallery img{
+        height:220px;
+      }
+
+      .capstone-placeholder{
+        height:160px;
+      }
+    }
+      @media (max-width: 900px){
+    html, body{
+      width:100%;
+      max-width:100%;
+      overflow-x:hidden;
+    }
+
+    body::before,
+    body::after{
+      display:none !important;
+      content:none !important;
+      width:0 !important;
+    }
+
+    .page-shell{
+      width:100% !important;
+      max-width:100% !important;
+      margin:0 !important;
+      box-shadow:none !important;
+    }
+
+    .content-wrap{
+      width:100% !important;
+      max-width:100% !important;
+      margin:0 !important;
+    }
+
+    .page{
+      padding:20px 16px 28px !important;
+    }
+
+    .banner{
+      height:120px !important;
+      background:
+      linear-gradient(rgba(255,255,255,0.20), rgba(255,255,255,0.20)),
+      url("images/skyline.jpg") center 58%/cover no-repeat !important;
+    }
+
+    .site-title{
+      font-size:28px !important;
+      line-height:1.15 !important;
+      margin:12px 12px 10px !important;
+      text-align:center !important;
+    }
+
+  .top-nav{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+    gap:2px;
+    padding:6px 4px !important;
+  }
+
+  .top-nav button{
+    padding:10px 12px !important;
+    font-size:12px !important;
+  }
+
+  .intro-grid,
+  .quick-facts,
+  .portfolio-grid,
+  .capstone-hero,
+  .capstone-grid,
+  .capstone-gallery,
+  .two-col{
+    grid-template-columns:1fr !important;
+  }
+
+  .portrait-box,
+  .bio-panel,
+  .subtle-box,
+  .project-card,
+  .capstone-panel,
+  .capstone-media,
+  .list-panel,
+  .fact{
+    width:100% !important;
+  }
+
+  .portrait-placeholder{
+    height:300px !important;
+  }
+
+  .project-image,
+  #page-portfolio .project-card:nth-child(1) .project-image,
+  #page-portfolio .project-card:nth-child(2) .project-image,
+  #page-portfolio .project-card:nth-child(3) .project-image,
+  #page-portfolio .project-card:nth-child(4) .project-image,
+  #page-portfolio .project-card:nth-child(5) .project-image,
+  #page-portfolio .project-card:nth-child(6) .project-image{
+    width:100% !important;
+    height:auto !important;
+    max-height:none !important;
+    object-fit:cover !important;
+  }
+
+  .capstone-tall img,
+  .capstone-medium img,
+  .capstone-gallery img{
+    width:100% !important;
+    height:auto !important;
+    max-height:none !important;
+  }
+
+  .capstone-placeholder{
+    height:140px !important;
+  }
+
+  .video-wrap iframe{
+    width:100% !important;
+    height:auto !important;
+    aspect-ratio:16 / 9 !important;
+  }
+
+  footer{
+    padding:16px !important;
+    text-align:center !important;
+  }
+}
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="banner"></div>
+    <div class="site-title">Omindu Ashen Etipola</div>
+
+    <div class="top-nav">
+      <button class="active" id="tab-home" onclick="showPage('home')">Home</button>
+      <button id="tab-about" onclick="showPage('about')">About</button>
+      <button id="tab-portfolio" onclick="showPage('portfolio')">Portfolio</button>
+      <button id="tab-capstone" onclick="showPage('capstone')">Capstone</button>
+      <button id="tab-reflection" onclick="showPage('reflection')">Reflection</button>
+    </div>
+
+    <section class="page active" id="page-home">
+      <div class="content-wrap">
+        <div class="intro-grid">
+          <div class="portrait-box">
+            <img class="portrait-placeholder" src="images/portrait.jpg" alt="Portrait of Omindu Etipola">
+          </div>
+
+          <div class="bio-panel">
+            <p>
+              I am a fourth-year Mechanical Engineering student in the Aerospace Option at UBC Okanagan with experience 
+              in CAD design, manufacturing, plant engineering, and applied project development. My strongest work lies at 
+              the intersection of technical design and practical implementation, where engineering decisions must be not 
+              only effective on paper, but also buildable, maintainable, and useful in real operating conditions.
+            </p>
+            <p>
+              This portfolio highlights a combination of capstone, robotics, and industrial engineering projects that reflect 
+              both my academic background and co-op experience at IKO. Through these projects, I have worked on challenges involving 
+              mechanical design, safety improvements, structural modifications, system integration, and prototype development, while 
+              strengthening my ability to communicate and collaborate in real engineering environments.
+            </p>
+            <p>
+              I am particularly interested in opportunities involving product development, mechanical design, CAD, prototyping, and 
+              project execution, where I can continue applying hands-on problem solving to meaningful engineering work.
+            </p>
+          </div>
+        </div>
+
+        <div class="quick-facts">
+          <div class="fact">
+            <strong>Program</strong>
+            <span>Mechanical Engineering, Aerospace Option, UBCO</span>
+          </div>
+          <div class="fact">
+            <strong>Focus Areas</strong>
+            <span>CAD design, prototyping, manufacturing, project planning and execution</span>
+          </div>
+          <div class="fact">
+            <strong>Project History</strong>
+            <span>Capstone VTOL UAV, industrial plant improvement projects, robotics work</span>
+          </div>
+        </div>
+
+        <div class="subtle-box">
+          <h3>Featured sections</h3>
+          <p>Use the navigation above to view project work, the Hermes capstone page, and a brief engineering reflection.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-about">
+      <div class="content-wrap">
+        <h2 class="section-title">About</h2>
+
+        <div class="two-col">
+          <div class="subtle-box">
+            <h3>Profile</h3>
+            <p>
+              My academic and project experience has been shaped by a strong interest in design that works in the real world.
+              I enjoy taking projects from rough concept through design refinement, communication with stakeholders, and
+              practical implementation.
+            </p>
+            <p>
+              During co-op, I worked on plant-wide engineering initiatives that included access improvements, structural changes,
+              dust collection upgrades, and safety improvements. That experience strengthened both my technical communication
+              and my ability to work across design, procurement, and installation.
+            </p>
+          </div>
+
+          <div class="subtle-box">
+            <h3>Skills and tools</h3>
+            <ul>
+              <li>SolidWorks, AutoCAD, Inventor</li>
+              <li>3D printing, assembly, prototyping</li>
+              <li>Engineering documentation and project coordination</li>
+              <li>MATLAB, Python, technical problem solving</li>
+              <li>Manufacturing support and plant engineering workflows</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="subtle-box">
+          <h3>Experience snapshot</h3>
+          <p>
+            My co-op experience included maintenance, safety, structural, and process-related projects within an industrial
+            manufacturing environment. I regularly worked with vendors, supervisors, consultants, and trades to move projects
+            from problem identification toward a buildable solution.
+          </p>
+        </div>
+
+        <div class="contact-row">
+          <a class="link-btn" href="https://www.linkedin.com/in/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="link-btn" href="mailto:omindu.a.e@hotmail.com">Email</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-portfolio">
+      <div class="content-wrap">
+        <h2 class="section-title">Portfolio Projects</h2>
+
+        <div class="portfolio-grid">
+          <div class="project-card">
+            <img class="project-image" src="images/hermes.jpg" alt="Hermes VTOL Relay UAV project image">
+            <h3>Hermes VTOL Relay UAV</h3>
+            <p>
+              This project focused on the design and development of Hermes, a hybrid VTOL relay UAV intended to support search and rescue 
+              operations in remote terrain. Rather than replacing an existing search drone, Hermes was developed as a support platform to extend 
+              communication range between the operator and the primary UAV during mountanous off-grid missions. The project involved concept 
+              selection, configuration evaluation, CAD development, prototype assembly, testing, and iterative redesign to create a practical and 
+              deployable relay platform.
+              
+            </p>
+            <div class="meta">Capstone</div>
+          </div>
+
+          <div class="project-card">
+            <img class="project-image" src="images/embr.jpg" alt="EMBR robot project image">
+            <h3>EMBR Robot</h3>
+            <p>
+              EMBR was a modular robotics project developed for wildfire-related applications, with a focus on detecting and assessing 
+              underground ember conditions. My primary responsibility was designing the full rear back plate assembly, including the 
+              rotating and actuating metal probe used to measure ember temperature beneath the ground surface. This work involved 
+              developing a mechanical system that could support probe motion, integrate with the broader robot structure, and remain 
+              realistic to manufacture and assemble. The project gave me hands-on experience in mechanism design, integration, and 
+              translating a functional requirement into a practical engineered component.
+            </p>
+            <div class="meta">Heat Robotics - UBCO</div>
+          </div>
+
+          <div class="project-card">
+            <img class="project-image" src="images/ss01.jpg" alt="SS-01 access improvements project image">
+            <h3>Screen Deck Safety Access Improvements</h3>
+            <p>
+              This project focused on improving maintenance access to Secondary Screen 01 (SS-01), where the existing door 
+              arrangement created significant usability and safety limitations. Two of the three existing access doors were poorly 
+              located, with one requiring ladder access on the top deck and another blocked by an adjacent platform. Working with 
+              internal stakeholders and external vendors, the project explored revised access solutions including bi-fold doors, 
+              stair relocation, and platform modifications to create a safer and more practical configuration for ongoing maintenance 
+              activities.
+            </p>
+            <div class="meta">IKO - Co-op</div>
+          </div>
+
+          <div class="project-card">
+            <img class="project-image" src="images/welding.jpg" alt="Welding shop redevelopment project image">
+            <h3>Welding Workshop Re-Development</h3>
+            <p>
+              This project involved the redevelopment of the welding shop into a larger and more functional maintenance workspace. 
+              The existing structure had been intended as a temporary solution but had become a long-term work area that no longer met 
+              operational needs. The redesign added storage, improved working space, electrical servicing for welders, and sufficient access 
+              for equipment and loader entry. The project required coordination with structural, civil, and electrical parties during 
+              design development, foundation work, and structural installation planning.
+            </p>
+            <div class="meta">IKO - Co-op</div>
+          </div>
+
+          <div class="project-card">
+            <img class="project-image" src="images/dust.jpg" alt="Colour plant dust collection improvement project image">
+            <h3>Colour Plant Dust Collection Improvement</h3>
+            <p>
+              This project addressed ongoing maintenance issues within the colour plant dust collection system by redesigning the 
+              ducting between the cooler and the dust collector. Frequent plugging and limited access had made the original arrangement 
+              inefficient for operations. The revised design introduced hot air from the kiln floor above to preheat the cooler ducting 
+              and reduce product buildup on the baghouse filters. The scope also included updated duct routing, larger duct sizing, damper 
+              integration, and insulation changes. Overall, the project improved serviceability, reduced anticipated maintenance demands, 
+              and created a more robust and maintainable dust collection configuration for the plant.
+            </p>
+            <div class="meta">IKO - Co-op</div>
+          </div>
+
+          <div class="project-card">
+            <img class="project-image" src="images/conveyor.jpg" alt="Conveyor platform reinforcement project image">
+            <h3>Conveyor Platform Reinforcement</h3>
+            <p>
+              This project addressed a structural and safety concern associated with a conveyor platform. Review of the existing support 
+              arrangement showed that the platform could safely support only about 500 lb, which was insufficient for routine maintenance 
+              activities and emergency response situations. Since maintenance or rescue work could require at least three workers along with 
+              tools and equipment, the target design capacity was increased to 2,500 lb. Because major site constraints prevented the use of 
+              conventional beam supports due to equipment travel below the platform, the design approach instead used cable supports connected 
+              to roof joists and I-beams to better distribute the load through the structure. These cables were also designed to be removable 
+              when required, allowing clearance for overhead crane operation. Overall, the project involved coordination with engineering and 
+              maintenance personnel to develop a safer and more practical platform configuration that could better support both day-to-day 
+              maintenance and emergency use.
+            </p>
+            <div class="meta">IKO - Co-op</div>
+          </div>
+
+          <div class="project-card">
+            <h3>Plant Wide Working From Height Safety Improvements</h3>
+            <p>
+              This project focused on improving plant-wide safety for tasks performed at height, particularly for work above 4 feet. 
+              The scope included the design and addition of new fall arrest and fall restraint anchor points at key locations throughout 
+              the plant, along with several supporting access improvements. These included rolling stairs, platform ladders, single-person manlifts, 
+              and mini jib cranes to make maintenance work safer and more practical. These upgrades improved access to elevated work areas, 
+              reduced reliance on unsafe temporary methods, and helped create a more consistent and code-conscious approach to working-from-height 
+              activities.
+            </p>
+            <div class="meta">IKO - Co-op</div>
+          </div>
+
+          <div class="project-card">
+            <h3>Plant Hollow Wall Analysis</h3>
+            <p>
+              This project investigated the structural integrity of walls in the plant that had been constructed years after the original 
+              building. These walls were identified during an HVAC unit installation, where concerns were raised about their suitability 
+              for supporting the design structure. The analysis confirmed that the walls were hollow and did not meet the required building 
+              design code for wind loading. As a result, we worked with an external civil consulting engineer to evaluate reinforcement options 
+              and develop a practical solution that would bring the walls to the required standard. The project involved reviewing the 
+              existing wall condition, confirming code-related deficiencies, coordinating engineering input, and planning reinforcement 
+              measures so the walls could safely support future installations and plant modifications.
+            </p>
+            <div class="meta">IKO - Co-op</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="page" id="page-capstone">
+      <div class="content-wrap">
+        <h2 class="section-title">Capstone Project | Hermes VTOL Relay UAV</h2>
+
+        <div class="capstone-hero">
+          <div class="capstone-panel">
+            <h3>The Story</h3>
+            <p>
+              Search and rescue operations in mountainous and heavily forested terrain are often limited by terrain obstruction, which can block line of sight and cause unstable communication links between the operator and the primary UAV. Rather than designing a completely new search drone, Hermes was developed as a support platform that could act as an aerial communication relay and help extend operational range in remote terrain.
+            </p>
+            <p>
+              The project was shaped around a practical client need identified through work with North Shore Rescue. The goal was to create a relay UAV that could launch vertically in confined areas, operate in real field conditions, and improve communication reliability without requiring a runway or major changes to the existing search workflow.
+            </p>
+          </div>
+
+          <div class="capstone-media capstone-tall">
+            <img src="images/hermes3.jpg" alt="Hermes final iteration image">
+            <div class="capstone-caption">Final Hermes configuration and the team</div>
+          </div>
+        </div>
+
+        <div class="capstone-grid">
+          <div class="capstone-panel">
+            <h3>Objective</h3>
+            <ul>
+              <li>Maintain more reliable communication between the operator and search UAV in remote terrain</li>
+              <li>Support beyond visual line of sight style operation in obstructed environments</li>
+              <li>Allow rapid deployment from confined areas without runway infrastructure</li>
+              <li>Develop a practical and cost-conscious relay platform using realistic components</li>
+            </ul>
+          </div>
+
+          <div class="capstone-panel">
+            <h3>1. Concept Selection</h3>
+            <p>
+              Early in the project, multiple UAV roles and configurations were considered, including fixed-wing, quadcopter, and hybrid VTOL concepts. After reviewing client needs and the operational challenge of maintaining communication in mountainous terrain, the team selected a hybrid quadplane VTOL configuration. This layout provided the best balance of vertical deployment, stable hover performance, mechanical simplicity, and endurance potential for the relay role.
+            </p>
+          </div>
+        </div>
+
+        <div class="capstone-grid">
+          <div class="capstone-media capstone-medium">
+            <img src="images/hermes7.jpg" alt="Early Hermes prototype">
+            <div class="capstone-caption">Early flight-ready prototype used during initial testing</div>
+          </div>
+
+          <div class="capstone-panel">
+            <h3>2. Early Prototype Challenges</h3>
+            <p>
+              Once the first flight-ready prototype was assembled, testing revealed that the aircraft could not achieve the intended lift performance. Initial suspicion pointed toward battery support, but further testing showed that the main issue was airflow interference created by the motor placement above the wing. This stage of the project highlighted the importance of iterative testing and using physical results to refine the design.
+            </p>
+          </div>
+        </div>
+
+        <div class="capstone-grid">
+          <div class="capstone-panel">
+            <h3>3. Redesign and Integration</h3>
+            <p>
+              The wing extender system was redesigned so that the lift motors were positioned below the wing, which removed the major airflow interference problem and greatly improved quadcopter performance. Alongside the mechanical redesign, the project involved CAD development, prototype assembly, and integration planning for the DJI D-RTK 3 Multifunctional Station as the main communication relay payload.
+            </p>
+            <p>
+              This phase moved the project from a rough proof of concept toward a more practical engineering solution that better reflected real deployment and integration requirements.
+            </p>
+          </div>
+
+          <div class="capstone-media capstone-medium">
+            <img src="images/hermes5.jpg" alt="Hermes redesign stage">
+            <div class="capstone-caption">Redesigned prototype after wing extender and motor placement changes</div>
+          </div>
+        </div>
+
+        <div class="capstone-grid">
+          <div class="capstone-media capstone-medium">
+            <img src="images/hermes2.jpg" alt="Hermes field image">
+            <div class="capstone-caption">Field-ready Hermes prototype during later-stage testing</div>
+          </div>
+
+          <div class="capstone-panel">
+            <h3>4. Final Prototype and Outcomes</h3>
+            <p>
+              Final testing demonstrated stable vertical liftoff and hover in confined spaces, confirming that the redesigned platform satisfied the main deployment requirement for obstructed terrain. The final UAV featured a wingspan of about 2.0 m, a maximum takeoff weight of 7.1 kg, and an estimated maximum flight duration of roughly 1.5 hours.
+            </p>
+            <p>
+              While full fixed-wing transition validation remained limited by propulsion issues and timeline constraints, the project still established a strong proof of concept for a practical civilian relay UAV and identified clear next steps in propulsion refinement, transition validation, and autonomy.
+            </p>
+          </div>
+        </div>
+
+        <div class="capstone-gallery">
+          <div class="capstone-media">
+            <img class="capstone-cad-image" src="images/hermes6.jpg" alt="CAD1">
+            <div class="capstone-caption">Client approved 1st CAD design</div>
+          </div>
+          <div class="capstone-media">
+            <img class="capstone-redesign-image" src="images/hermes4.jpg" alt="Workshop">
+            <div class="capstone-caption">Initial installation stages</div>
+          </div>
+        </div>
+
+        <div class="video-wrap">
+          <h3>Flight Test Video</h3>
+          <iframe
+            src="https://www.youtube.com/embed/W5S83zv9qf8"
+            title="Hermes VTOL flight video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+          <div class="capstone-caption">Flight test footage of the Hermes VTOL relay UAV</div>
+        </div>
+
+        <div class="two-col">
+          <div class="list-panel">
+            <h3>Project focus</h3>
+            <ul>
+              <li>Extend communication range in remote search and rescue terrain</li>
+              <li>Support existing UAV operations instead of replacing them</li>
+              <li>Balance deployment flexibility with improved endurance potential</li>
+              <li>Develop a feasible capstone prototype within realistic constraints</li>
+            </ul>
+          </div>
+
+          <div class="list-panel">
+            <h3>Key outcomes</h3>
+            <ul>
+              <li>Stable vertical liftoff and hover were achieved in confined spaces</li>
+              <li>Final UAV reached a wingspan of about 2.0 m and MTOW of 7.1 kg</li>
+              <li>Estimated maximum flight duration was roughly 1.5 hours</li>
+              <li>Future work remains in propulsion refinement, transition validation, and autonomy</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="page reflection" id="page-reflection">
+      <div class="content-wrap">
+        <h2 class="section-title">Reflection</h2>
+
+        <p>
+          Over the past few years, engineering has become much more than just a degree to me. Through both capstone and co-op, I learned 
+          that good engineering usually does not come from getting everything right the first time. Most of the real progress came from 
+          testing, finding what was not working, and then improving the design in a practical way. That process taught me patience, 
+          resilience, and the importance of being able to adapt when things do not go according to plan.
+        </p>
+
+        <p>
+          My co-op experience showed me another side of engineering that I had not fully comprehended before. A design can look good on 
+          paper, but that does not mean much unless it can actually be built, maintained, and clearly communicated to the people using it. 
+          Working on real industrial projects made me much more aware of the connection between technical design, safety, practical constraints, 
+          and the needs of the people involved. It helped me grow not just as a student, but as someone preparing to take on real responsibility 
+          in the field.
+        </p>
+
+        <p>
+          Reaching the point of earning my iron ring is something I am genuinely proud of. To me, it represents much more than finishing 
+          university. It represents the hard work, sacrifices, setbacks, and growth that came with getting through this program. It also 
+          represents the responsibility that comes with becoming an engineer. The iron ring is a reminder that engineering is not only about 
+          technical ability, but also about humility, accountability, and understanding that the work we do can directly affect other people.
+        </p>
+
+        <p>
+          Looking back, I feel proud of how much I have grown, both technically and personally. Looking ahead, I want to keep working in 
+          environments where I can combine CAD, design thinking, hands-on problem solving, and real implementation. That is the kind of 
+          work I enjoy most, and where I feel I can make the strongest contribution. As I move into the next stage of my career, earning 
+          my iron ring feels like both an achievement and a reminder of the kind of engineer I want to become.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Omindu Ashen Etipola | e-Portfolio
+    </footer>
+  </div>
+
+  <script>
+    function showPage(id){
+      document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+      document.querySelectorAll('.top-nav button').forEach(btn => btn.classList.remove('active'));
+      document.getElementById('page-' + id).classList.add('active');
+      document.getElementById('tab-' + id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
